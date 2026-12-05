@@ -1442,6 +1442,7 @@ class _ProcessingDetailScreenState extends State<ProcessingDetailScreen> {
                   child: TextField(
                     controller: ctl[f[0]],
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    inputFormatters: <ThousandsInputFormatter>[ThousandsInputFormatter()], // v112: جداکنندهٔ سه‌رقمی
                     decoration: InputDecoration(labelText: f[1], border: const OutlineInputBorder()),
                   ),
                 ),
