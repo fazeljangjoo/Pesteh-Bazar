@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'guide.dart';
 import 'access_catalog.dart' show FieldGate; // v87: قسمت‌های قفل/پنهان فرم
 import 'perms.dart'; // v89
 import 'sale_lot_picker.dart' show SaleLotPicker; // v87
@@ -629,7 +630,7 @@ class _SaleFormState extends State<SaleForm> with EditGuard<SaleForm> {
   Widget build(BuildContext context) {
     if (!_loading && _legacyMulti) return LegacySaleForm(saleId: widget.editSaleId!, locked: _viewOnly, doc: widget.doc); // v91 p3: چندقلمی قدیمی هم ویرایش می‌شود
     return Scaffold(
-      appBar: AppBar(title: Text(_viewOnly ? 'جزئیات فروش' : (_isEdit ? 'ویرایش فروش' : 'فروش جدید'))),
+      appBar: AppBar(title: Text(_viewOnly ? 'جزئیات فروش' : (_isEdit ? 'ویرایش فروش' : 'فروش جدید')), actions: const <Widget>[GuideButton('sale_form')]),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _legacyMulti

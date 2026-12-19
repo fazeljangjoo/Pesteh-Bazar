@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'guide.dart';
 import 'package:flutter/services.dart';
 
 import 'db.dart';
@@ -512,7 +513,7 @@ class _IntakeFormScreenState extends State<IntakeFormScreen> {
   Widget build(BuildContext context) {
     final String title = _uid == null ? 'پذیرش جدید' : (_readOnly ? 'مشاهدهٔ پذیرش' : 'ویرایش پیش‌نویس');
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: Text(title), actions: const <Widget>[GuideButton('intake')]),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : CallbackShortcuts(

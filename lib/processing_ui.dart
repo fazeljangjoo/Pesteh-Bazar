@@ -22,6 +22,7 @@ import 'processing_flow_ui.dart' show ProcOrderFormScreen, ProcReceiveScreen, as
 import 'workshop_reports_ui.dart' show CrackLineReportScreen; // v81
 import 'workshop_flow_ui.dart' show WorkshopOpScreen, WorkshopOpenFormScreen, wsOpTile; // فاز ۲: کارگاه مرحله‌ای
 import 'workshop_ui.dart' show WorkshopFormScreen, kWsBuyLabel, kWsCostFields, kWsMissingInputCost, wsCanCost, wsParseNum, wsReadOnlyField;
+import 'guide.dart'; // v127: راهنما
 
 /// S09.T09.3 — processing screens (فراوری): paid (برون‌سپاری) and received (فراوری امانی).
 /// Server: processing.list/get/create/receive/deliver/delete, reports.* (api/processing.php).
@@ -389,6 +390,7 @@ class _ProcessingScreenState extends State<ProcessingScreen> {
               onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const CrackLineReportScreen())),
             ),
           IconButton(tooltip: 'به‌روزرسانی', icon: const Icon(Icons.refresh), onPressed: _load),
+          const GuideButton('processing'), // v127: راهنما
         ],
       ),
       floatingActionButton: _can('processing.create')
@@ -706,7 +708,7 @@ class _ProcessingFormScreenState extends State<ProcessingFormScreen> {
   Widget build(BuildContext context) {
     final bool hintOk = _basis == 'per_kg' || _basis == 'fixed' || _basis == 'per_job';
     return Scaffold(
-      appBar: AppBar(title: Text(_paid ? 'برون‌سپاری فراوری' : 'فراوری امانی')),
+      appBar: AppBar(title: Text(_paid ? 'برون‌سپاری فراوری' : 'فراوری امانی'), actions: const <Widget>[GuideButton('processing_flow')]),
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: <Widget>[
@@ -1087,6 +1089,7 @@ class _ProcessingDetailScreenState extends State<ProcessingDetailScreen> {
             if (_d.isNotEmpty && !_int && _can('processing.manage')) IconButton(tooltip: 'ویرایش', icon: const Icon(Icons.edit_outlined), onPressed: _editDoc), // فاز ۳
             if (_d.isNotEmpty && _int && _can('workshop.manage')) IconButton(tooltip: 'ویرایش', icon: const Icon(Icons.edit_outlined), onPressed: _editWorkshop), // v94: همان فرم شروع عملیات
             if (_d['deletable'] == true && canManage) IconButton(tooltip: 'حذف', icon: const Icon(Icons.delete_outline), onPressed: _delete),
+            const GuideButton('processing'), // v127: راهنما
           ],
         ),
         body: _loading && _d.isEmpty
@@ -1597,7 +1600,7 @@ class _ProcessingReceivePageState extends State<ProcessingReceivePage> {
     final bool ok = _balance.abs() <= 0.0015;
     final double dev = _yield - _standard;
     return Scaffold(
-      appBar: AppBar(title: const Text('دریافت خروجی')),
+      appBar: AppBar(title: const Text('دریافت خروجی'), actions: const <Widget>[GuideButton('processing_flow')]),
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: <Widget>[

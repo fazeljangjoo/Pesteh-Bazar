@@ -16,6 +16,7 @@ import 'sync_service.dart';
 import 'lot_search_picker.dart'; // v103: انتخاب لات با جست‌وجو
 import 'utils.dart';
 import 'warehouse_ui.dart' show StockApi, StockApiException, StockLookup, WhOption;
+import 'guide.dart'; // v127: راهنما
 
 /// S08.T08.3 — consignment screens (امانی): both directions.
 ///  - in  (امانی دریافتی): goods of others held in our warehouse → consignments.create/return/pay/delete
@@ -401,6 +402,7 @@ class _ConsignmentsScreenState extends State<ConsignmentsScreen> {
               onPressed: () => _open(const ConsignmentStatementScreen()),
             ),
           IconButton(tooltip: 'به‌روزرسانی', icon: const Icon(Icons.refresh), onPressed: _load),
+          const GuideButton('consignment'), // v127: راهنما
         ],
       ),
       floatingActionButton: _can('consignments.create')
@@ -681,7 +683,7 @@ class _ConsignmentFormScreenState extends State<ConsignmentFormScreen> {
   Widget build(BuildContext context) {
     final String title = _isIn ? 'امانی دریافتی (کالای دیگران نزد ما)' : 'امانی ارسالی (کالای ما نزد دیگران)';
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: AppBar(title: Text(title), actions: const <Widget>[GuideButton('consignment')]),
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: <Widget>[
@@ -1084,6 +1086,7 @@ class _ConsignmentDetailScreenState extends State<ConsignmentDetailScreen> {
             if (_d.isNotEmpty && canManage) IconButton(tooltip: 'ویرایش', icon: const Icon(Icons.edit_outlined), onPressed: _edit),
             if (_d['deletable'] == true && canManage)
               IconButton(tooltip: 'حذف', icon: const Icon(Icons.delete_outline), onPressed: _delete),
+            const GuideButton('consignment'), // v127: راهنما
           ],
         ),
         body: _loading && _d.isEmpty
@@ -1246,7 +1249,7 @@ class _ConsignmentStatementScreenState extends State<ConsignmentStatementScreen>
         ? null
         : (_res!['totals'] is Map ? Map<String, dynamic>.from(_res!['totals'] as Map) : Map<String, dynamic>.from(_res!));
     return Scaffold(
-      appBar: AppBar(title: const Text('صورت‌حساب امانی')),
+      appBar: AppBar(title: const Text('صورت‌حساب امانی'), actions: const <Widget>[GuideButton('consignment')]),
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: <Widget>[

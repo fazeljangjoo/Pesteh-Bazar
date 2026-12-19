@@ -18,6 +18,7 @@ import 'warehouse_ui.dart' show StockApi, StockApiException, StockLookup, WhOpti
 import 'widgets.dart' show pickDate;
 import 'workshop_calc.dart';
 import 'anomaly_ui.dart' show YieldAssessmentCard; // فاز ۱ قابلیت‌های فناورانه
+import 'guide.dart'; // v127: راهنما
 
 /// کارگاه — مرحلهٔ ۳-ب: «گزارش خط شکست» (فرم نوبت کار دستگاه شکست؛ برگهٔ اکسل A..AP).
 /// سرور: workshop.crack_create/update/list (api/workshop_crack.php). هیچ فیلد قیمتی نیست و موجودی انبار اصلی را تغییر نمی‌دهد.
@@ -999,7 +1000,7 @@ class _CrackFormScreenState extends State<CrackFormScreen> {
     final double? sug = _suggestedRunMinutes();
     String kg(double? v) => v == null ? '' : '${faNum(v, dec: 3)} کیلو';
     return Scaffold(
-      appBar: AppBar(title: Text(_editing ? 'ویرایش گزارش خط شکست' : 'گزارش خط شکست'), automaticallyImplyLeading: widget.onSaved == null),
+      appBar: AppBar(title: Text(_editing ? 'ویرایش گزارش خط شکست' : 'گزارش خط شکست'), automaticallyImplyLeading: widget.onSaved == null, actions: const <Widget>[GuideButton('crack_reports')]),
       body: Directionality(
         textDirection: TextDirection.rtl,
         child: ListView(
@@ -1210,6 +1211,7 @@ class _CrackListScreenState extends State<CrackListScreen> {
         actions: <Widget>[
           IconButton(tooltip: 'چاپ / PDF', icon: const Icon(Icons.print_outlined), onPressed: _items.isEmpty ? null : _print), // v81
           IconButton(tooltip: 'بازخوانی', icon: const Icon(Icons.refresh), onPressed: _load),
+          const GuideButton('crack_reports'), // v127: راهنما
         ],
       ),
       body: Directionality(

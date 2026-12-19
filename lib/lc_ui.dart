@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'guide.dart'; // v127: راهنما
 
 import 'perms.dart';
 import 'utils.dart';
@@ -123,7 +124,7 @@ class _LcListScreenState extends State<LcListScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: const Text('اعتبارات اسنادی'), actions: <Widget>[IconButton(icon: const Icon(Icons.refresh), onPressed: _load)]),
+        appBar: AppBar(title: const Text('اعتبارات اسنادی'), actions: <Widget>[IconButton(icon: const Icon(Icons.refresh), onPressed: _load), const GuideButton('lc')]),
         floatingActionButton: _canEdit ? FloatingActionButton.extended(onPressed: () => _edit(), icon: const Icon(Icons.add), label: const Text('اعتبار جدید')) : null,
         body: Column(children: <Widget>[
           if (_loading) const LinearProgressIndicator(),
@@ -306,7 +307,7 @@ class _LcFormScreenState extends State<LcFormScreen> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: Text(widget.lc == null ? 'اعتبار اسنادی جدید' : 'ویرایش اعتبار اسنادی')),
+        appBar: AppBar(title: Text(widget.lc == null ? 'اعتبار اسنادی جدید' : 'ویرایش اعتبار اسنادی'), actions: const <Widget>[GuideButton('lc')]),
         body: ListView(padding: const EdgeInsets.all(12), children: <Widget>[
           if (_busy) const LinearProgressIndicator(),
           if (_error != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(_error!, style: const TextStyle(color: Colors.red))),

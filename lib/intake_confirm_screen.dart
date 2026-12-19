@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'guide.dart';
 import 'package:http/http.dart' as http;
 
 import 'db.dart';
@@ -581,16 +582,16 @@ class _IntakeConfirmScreenState extends State<IntakeConfirmScreen> {
   @override
   Widget build(BuildContext context) {
     if (_loading) {
-      return Scaffold(appBar: AppBar(title: const Text('قطعی‌سازی پذیرش')), body: const Center(child: CircularProgressIndicator()));
+      return Scaffold(appBar: AppBar(title: const Text('قطعی‌سازی پذیرش'), actions: const <Widget>[GuideButton('intake')]), body: const Center(child: CircularProgressIndicator()));
     }
     if (!_allowed) {
       return Scaffold(
-        appBar: AppBar(title: const Text('قطعی‌سازی پذیرش')),
+        appBar: AppBar(title: const Text('قطعی‌سازی پذیرش'), actions: const <Widget>[GuideButton('intake')]),
         body: const Center(child: Text('برای قطعی‌سازی، دسترسی «قطعی‌سازی» و «قیمت‌گذاری» لازم است.')),
       );
     }
     if (_intake == null) {
-      return Scaffold(appBar: AppBar(title: const Text('قطعی‌سازی پذیرش')), body: const Center(child: Text('پذیرش پیدا نشد.')));
+      return Scaffold(appBar: AppBar(title: const Text('قطعی‌سازی پذیرش'), actions: const <Widget>[GuideButton('intake')]), body: const Center(child: Text('پذیرش پیدا نشد.')));
     }
     final payload = _payload();
     final local = payload == null ? null : _local(payload);
@@ -599,7 +600,7 @@ class _IntakeConfirmScreenState extends State<IntakeConfirmScreen> {
     final canConfirm = _editable && fresh && !mismatch && !_busy && !_previewing;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('قطعی‌سازی پذیرش')),
+      appBar: AppBar(title: const Text('قطعی‌سازی پذیرش'), actions: const <Widget>[GuideButton('intake')]),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 900),

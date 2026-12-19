@@ -12,6 +12,7 @@ import 'pdf_service.dart';
 import 'returns_ui.dart' show ReturnsHelp;
 import 'utils.dart';
 import 'warehouse_ui.dart' show StockApi, StockApiException, StockLookup, WhOption;
+import 'guide.dart'; // v127: راهنما
 
 /// S10.T10.2 — orchards (باغ): list, form, detail (costs, harvests, allocation), performance report, PDF.
 /// Server: orchards.* / orchard_costs.* / harvests.* (api/orchards.php), reports.orchard_performance.
@@ -215,6 +216,7 @@ class _OrchardsScreenState extends State<OrchardsScreen> {
               onPressed: () => _open(const LotTraceScreen()),
             ),
           IconButton(tooltip: 'به‌روزرسانی', icon: const Icon(Icons.refresh), onPressed: _load),
+          const GuideButton('orchard'), // v127: راهنما
         ],
       ),
       floatingActionButton: _can('orchards.manage')
@@ -311,7 +313,7 @@ class _OrchardFormScreenState extends State<OrchardFormScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.orchard == null ? 'باغ جدید' : 'ویرایش باغ')),
+      appBar: AppBar(title: Text(widget.orchard == null ? 'باغ جدید' : 'ویرایش باغ'), actions: const <Widget>[GuideButton('orchard')]),
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: <Widget>[
@@ -583,6 +585,7 @@ class _OrchardDetailScreenState extends State<OrchardDetailScreen> {
                   }
                 },
               ),
+            const GuideButton('orchard'), // v127: راهنما
           ],
         ),
         body: _loading && _d.isEmpty
@@ -749,7 +752,7 @@ class _OrchardReportScreenState extends State<OrchardReportScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('گزارش عملکرد باغ‌ها')),
+      appBar: AppBar(title: const Text('گزارش عملکرد باغ‌ها'), actions: const <Widget>[GuideButton('orchard')]),
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: <Widget>[

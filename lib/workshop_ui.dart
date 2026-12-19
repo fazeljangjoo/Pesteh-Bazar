@@ -9,6 +9,7 @@ import 'lot_search_picker.dart'; // v103: انتخاب لات با جست‌وج
 import 'utils.dart';
 import 'warehouse_ui.dart' show StockApi, StockApiException;
 import 'workshop_calc.dart';
+import 'guide.dart'; // v127: راهنما
 
 /// کارگاه داخلی (مرحلهٔ ۱) — فرم ثبت یک عملیات: ورودی از لات‌های انبار، خروجی به تفکیک دسته (سالم، بدشکل و ریز، پوست، مغز، خاک، بدرنگ) و افت.
 /// تراز (H − (I+J+K+L+M+N+O)) زنده نشان داده می‌شود؛ هشدار است و جلوی ثبت را نمی‌گیرد.
@@ -300,7 +301,7 @@ class _WorkshopFormScreenState extends State<WorkshopFormScreen> {
     final WsBalance b = _balance;
     final Color tone = b.overOutput ? Colors.red : (b.ok ? Colors.green : Colors.orange);
     return Scaffold(
-      appBar: AppBar(title: const Text('عملیات کارگاه داخلی')),
+      appBar: AppBar(title: const Text('عملیات کارگاه داخلی'), actions: const <Widget>[GuideButton('workshop')]),
       body: ListView(
         padding: const EdgeInsets.all(14),
         children: <Widget>[

@@ -7,6 +7,7 @@ import 'vouchers_links.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'barcode_utils.dart';
+import 'guide.dart'; // v127: راهنما
 import 'db.dart';
 import 'pdf_output.dart';
 import 'pdf_service.dart';
@@ -819,7 +820,7 @@ class _SeparationFormState extends State<SeparationForm> with EditGuard<Separati
       return lotSearchMatch(q, '${e['code']} ${e['category_name']} ${e['type_name']} ${e['seller'] ?? ''}'); // v103: فروشنده هم
     }).toList();
     return Scaffold(
-      appBar: AppBar(title: const Text('جداسازی چندخروجی')),
+      appBar: AppBar(title: const Text('جداسازی چندخروجی'), actions: const <Widget>[GuideButton('separation')]),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(padding: const EdgeInsets.all(12), children: <Widget>[
@@ -939,6 +940,7 @@ class _SeparationsScreenState extends State<SeparationsScreen> {
             onPressed: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => const LotLineageScreen())),
           ),
           IconButton(tooltip: 'بروزرسانی', icon: const Icon(Icons.refresh), onPressed: _refresh),
+          const GuideButton('separation'), // v127: راهنما
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(onPressed: _new, icon: const Icon(Icons.call_split), label: const Text('جداسازی جدید')),
@@ -1068,7 +1070,7 @@ class _SeparationDetailScreenState extends State<SeparationDetailScreen> {
   Widget build(BuildContext context) {
     final Map<String, dynamic>? s = _s;
     return Scaffold(
-      appBar: AppBar(title: const Text('جزئیات جداسازی')),
+      appBar: AppBar(title: const Text('جزئیات جداسازی'), actions: const <Widget>[GuideButton('separation')]),
       body: s == null
           ? Center(child: _err == null ? const CircularProgressIndicator() : Padding(padding: const EdgeInsets.all(24), child: Text(_err!)))
           : ListView(padding: const EdgeInsets.all(12), children: <Widget>[

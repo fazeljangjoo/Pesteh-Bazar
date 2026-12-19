@@ -13,6 +13,7 @@ import 'db.dart';
 import 'pdf_output.dart'; // v122
 import 'pdf_service.dart'; // v122
 import 'fmt.dart' show Fmt; // v82
+import 'guide.dart'; // v127: راهنما
 import 'lot_cartex_calc.dart';
 import 'perms.dart' show StaffPerms;
 import 'returns_ui.dart' show ReturnsHelp;
@@ -58,7 +59,7 @@ class LotCartexFocusScreen extends StatelessWidget {
   final String? date;
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text('کارتکس — کوت ${code.isNotEmpty ? code : '#$lotId'}')),
+        appBar: AppBar(title: Text('کارتکس — کوت ${code.isNotEmpty ? code : '#$lotId'}'), actions: const <Widget>[GuideButton('cartex')]),
         body: LotCartexView(focusLotId: lotId, focusDate: date),
       );
 }

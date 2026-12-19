@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 
 import 'db.dart';
 import 'entity_store.dart';
+import 'guide.dart'; // v127: راهنما
 import 'license_service.dart';
 import 'sync_service.dart';
 import 'lot_search_picker.dart'; // v103: انتخاب لات با جست‌وجو
@@ -473,7 +474,7 @@ class _StockTransferScreenState extends State<StockTransferScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('انتقال بین انبارها')),
+      appBar: AppBar(title: const Text('انتقال بین انبارها'), actions: const <Widget>[GuideButton('stock_transfer')]), // v127: راهنما
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: <Widget>[

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'guide.dart';
 
 import 'package:sqflite/sqflite.dart' show Database;
 
@@ -172,7 +173,7 @@ class _ReturnFormState extends State<_ReturnForm> {
   Widget build(BuildContext context) {
     final Map<String, String> modes = widget.isSale ? ReturnsHelp.saleModes : ReturnsHelp.purchaseModes;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
+      appBar: AppBar(title: Text(widget.title), actions: const <Widget>[GuideButton('returns')]),
       body: Form(
         key: _form,
         child: ListView(padding: const EdgeInsets.all(16), children: <Widget>[
@@ -289,6 +290,7 @@ class ReturnsListScreen extends StatelessWidget {
         appBar: AppBar(
           title: const Text('برگشت‌ها'),
           bottom: const TabBar(tabs: <Widget>[Tab(text: 'برگشت از فروش'), Tab(text: 'برگشت از خرید')]),
+          actions: const <Widget>[GuideButton('returns')],
         ),
         body: const TabBarView(children: <Widget>[_ReturnsTab(isSale: true), _ReturnsTab(isSale: false)]),
       ),
